@@ -1,0 +1,13 @@
+.git
+.git/**
+.wrangler
+.wrangler/**
+node_modules
+node_modules/**
+wrangler.jsonc
+.assetsignore
+.gitignore
+server.js
+package.json
+README.MD
+LICENSE

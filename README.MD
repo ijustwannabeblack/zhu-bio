@@ -33,3 +33,11 @@ Then open <http://localhost:3000>.
 
 It is a plain static site, so any static host works (Cloudflare Pages, GitHub Pages, Netlify, Vercel).
 No server, database, or authentication is required.
+
+The live site is deployed on Cloudflare Workers (`wrangler.jsonc`):
+
+```bash
+npx wrangler deploy
+```
+
+Live at <https://larpifyy.asia> and <https://www.larpifyy.asia>.
