@@ -12,12 +12,12 @@
 }
 
 :root {
-    --primary-color: #ff6a00;
-    --secondary-color: #a855f7;
+    --primary-color: #ff86bf;
+    --secondary-color: #ffc2dd;
     --spotify-color: #1DB954;
-    --halloween-orange: #ff7700;
-    --halloween-purple: #7b2cbf;
-    --halloween-dark: #0a060f;
+    --halloween-orange: #ff86bf;
+    --halloween-purple: #ff5fa2;
+    --halloween-dark: #2a0f1e;
 }
 
 .custom-cursor {
@@ -39,8 +39,11 @@ img, video, canvas, svg {
 }
 
 body {
-    background-color: #08030b;
-    background: radial-gradient(circle at 50% 20%, rgba(123, 44, 191, 0.28) 0%, rgba(255, 106, 0, 0.08) 45%, #07030a 85%);
+    background-color: #2a0f1e;
+    background:
+        radial-gradient(circle at 24% 16%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 219, 238, 0.30) 18%, transparent 46%),
+        radial-gradient(circle at 82% 8%, rgba(255, 166, 208, 0.50) 0%, transparent 52%),
+        linear-gradient(160deg, #ffd9ec 0%, #ffb6d8 32%, #f28cbe 58%, #8c3a63 100%);
     color: #fff;
     overflow: hidden;
     height: 100vh;
@@ -120,20 +123,49 @@ body {
     transform: translate(-50%, -50%);
     width: 820px;
     min-height: 340px;
-    background: rgba(14, 14, 18, 0.85);
-    border: 1px solid rgba(255, 119, 0, 0.28); box-shadow: 0 0 35px rgba(255, 106, 0, 0.12), 0 20px 50px rgba(0, 0, 0, 0.85);
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 42%, rgba(255, 190, 220, 0.10) 68%, rgba(255, 255, 255, 0.14) 100%),
+        rgba(92, 30, 62, 0.30);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    border-radius: 24px;
+    box-shadow:
+        0 30px 80px rgba(92, 20, 58, 0.35),
+        0 8px 24px rgba(92, 20, 58, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.08);
     padding: 0;
-    border-radius: 18px;
     z-index: 20;
     display: flex;
     flex-direction: column;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(30px) saturate(160%);
+    -webkit-backdrop-filter: blur(30px) saturate(160%);
     opacity: 0;
-    transition: border-color 0.3s;
+    transition: border-color 0.3s, box-shadow 0.3s;
     pointer-events: auto;
     overflow: hidden;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    isolation: isolate;
+}
+
+#profile-block::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+        radial-gradient(120% 90% at 12% -10%, rgba(255, 255, 255, 0.42), transparent 55%),
+        radial-gradient(90% 70% at 100% 0%, rgba(255, 140, 195, 0.28), transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+#profile-block::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    pointer-events: none;
+    z-index: 0;
 }
 
 .profile-header {
@@ -158,10 +190,13 @@ body {
     height: 130px;
     border-radius: 50%;
     object-fit: cover;
-    background: #111;
+    background: rgba(255, 255, 255, 0.06);
     display: block;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
-    border: 5px solid rgba(14, 14, 18, 0.95);
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+        0 0 0 6px rgba(255, 255, 255, 0.16),
+        0 0 32px rgba(255, 120, 180, 0.55),
+        0 14px 34px rgba(80, 10, 45, 0.35);
 }
 
 .avatar-decor {
@@ -182,12 +217,40 @@ body {
     height: 24px;
     border-radius: 50%;
     z-index: 10;
-    background-color: #000;
-    border: 4px solid #000;
+    background-color: #ef5a86;
+    border: 3px solid rgba(255, 255, 255, 0.95);
     display: flex;
     align-items: center;
     justify-content: center;
     box-sizing: content-box;
+    box-shadow: 0 4px 12px rgba(120, 20, 60, 0.35);
+    transition: background-color 0.3s;
+}
+
+.status-icon-img { display: none !important; }
+
+.status-dot.online { background-color: #4ade80; }
+.status-dot.idle { background-color: #fbbf24; }
+.status-dot.dnd { background-color: #ef5a86; }
+.status-dot.offline { background-color: #b9b3bd; }
+
+.status-dot.dnd::after {
+    content: '';
+    position: absolute;
+    width: 11px;
+    height: 3px;
+    border-radius: 2px;
+    background: #ffffff;
+}
+
+.status-dot.offline::after {
+    content: '';
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    box-sizing: border-box;
 }
 
 .status-icon-img {
@@ -204,6 +267,7 @@ body {
     gap: 8px;
     flex-grow: 1;
     padding-top: 60px;
+    padding-left: 100px;
 }
 
 .name-and-badges {
@@ -219,7 +283,7 @@ body {
     font-weight: bold;
     letter-spacing: 2px;
     color: #fff;
-    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.7));
+    filter: drop-shadow(0 0 10px rgba(255, 150, 200, 0.55));
 }
 
 .badge-box {
@@ -294,6 +358,67 @@ body {
     font-size: 16px;
     line-height: 1.5;
     margin-bottom: 10px;
+}
+
+.presence-status {
+    position: absolute;
+    left: 150px;
+    top: 47px;
+    z-index: 15;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 10px 24px rgba(120, 20, 60, 0.18), inset 0 -2px 0 rgba(255, 180, 210, 0.35);
+    color: #5a3042;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.presence-status::before {
+    content: '';
+    position: absolute;
+    top: -7px;
+    left: 14px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgba(120, 20, 60, 0.10);
+}
+
+.presence-status::after {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 5px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ffffff;
+}
+
+.presence-status.is-activity {
+    color: #33465e;
+}
+
+.presence-emoji {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.presence-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .name-tag-wrapper {
@@ -565,6 +690,8 @@ body {
 }
 
 .bio-separator {
+    position: relative;
+    z-index: 1;
     width: calc(100% - 56px);
     height: 1px;
     background: rgba(255, 255, 255, 0.15);
@@ -572,6 +699,8 @@ body {
 }
 
 .profile-footer {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -751,7 +880,7 @@ body {
 }
 
 /* Themes */
-.home-theme #profile-block, .home-theme #skills-block { border-color: rgba(0, 195, 255, 0.5); }
+.home-theme #profile-block, .home-theme #skills-block { border-color: rgba(255, 255, 255, 0.18); }
 .hacker-theme #profile-block, .hacker-theme #skills-block { border-color: rgba(0, 255, 0, 0.5); }
 .rain-theme #profile-block, .rain-theme #skills-block { border-color: rgba(100, 149, 237, 0.5); }
 .anime-theme #profile-block, .anime-theme #skills-block { border-color: rgba(255, 0, 255, 0.5); }
@@ -875,7 +1004,7 @@ body {
     .profile-picture {
         width: 84px !important;
         height: 84px !important;
-        border: 3px solid rgba(14, 14, 18, 0.95) !important;
+        border: 1px solid rgba(255, 255, 255, 0.35) !important;
     }
 
     .status-dot {
@@ -888,8 +1017,16 @@ body {
 
     .profile-info {
         padding-top: 42px !important;
+        padding-left: 78px !important;
         gap: 6px !important;
         min-width: 0 !important;
+    }
+
+    #presence-status {
+        left: 92px !important;
+        top: 26px !important;
+        padding: 6px 12px !important;
+        font-size: 12px !important;
     }
 
     .name-and-badges {
@@ -1641,8 +1778,8 @@ body {
     left: 0;
     width: 200%;
     height: 100%;
-    background: radial-gradient(ellipse at 30% 60%, rgba(255, 119, 0, 0.12) 0%, transparent 60%),
-                radial-gradient(ellipse at 70% 30%, rgba(123, 44, 191, 0.18) 0%, transparent 55%);
+    background: radial-gradient(ellipse at 30% 60%, rgba(255, 134, 191, 0.18) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 30%, rgba(255, 95, 162, 0.16) 0%, transparent 55%);
     pointer-events: none;
     z-index: 1;
     animation: fogDrift 28s ease-in-out infinite alternate;

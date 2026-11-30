@@ -487,11 +487,70 @@ document.addEventListener('DOMContentLoaded', () => {
     };
   }
 
+  function setPresenceEmoji(img, emoji) {
+    if (!img || !emoji) return false;
+    if (emoji.id) {
+      img.src = `https://cdn.discordapp.com/emojis/${emoji.id}.${emoji.animated ? 'gif' : 'png'}?size=44&quality=lossless`;
+      img.classList.remove('hidden');
+      return true;
+    }
+    img.classList.add('hidden');
+    return false;
+  }
+
+  function renderPresence(data) {
+    const row = document.getElementById('presence-status');
+    const img = document.getElementById('presence-emoji');
+    const text = document.getElementById('presence-text');
+    if (!row || !text) return;
+
+    const activities = Array.isArray(data.activities) ? data.activities : [];
+    const custom = activities.find(a => a.type === 4);
+    const activity = activities.find(a => a.type !== 4 && !(a.name === 'Spotify' && data.listening_to_spotify));
+
+    row.classList.add('hidden');
+    row.classList.remove('is-custom', 'is-activity');
+    if (img) img.classList.add('hidden');
+
+    if (custom && (custom.state || custom.emoji)) {
+      let prefix = '';
+      if (custom.emoji && !setPresenceEmoji(img, custom.emoji) && custom.emoji.name) {
+        prefix = custom.emoji.name + ' ';
+      }
+      text.textContent = prefix + (custom.state || '');
+      row.classList.add('is-custom');
+      row.classList.remove('hidden');
+      return;
+    }
+
+    if (activity) {
+      const verbs = { 1: 'Streaming', 2: 'Listening to', 3: 'Watching', 5: 'Competing in' };
+      const verb = verbs[activity.type] || 'Playing';
+      let prefix = '';
+      if (activity.emoji && !setPresenceEmoji(img, activity.emoji) && activity.emoji.name) {
+        prefix = activity.emoji.name + ' ';
+      }
+      const detail = activity.details ? ` — ${activity.details}` : '';
+      text.textContent = `${prefix}${verb} ${activity.name}${detail}`;
+      row.classList.add('is-activity');
+      row.classList.remove('hidden');
+    }
+  }
+
   function applyLanyardData(data) {
     if (!data) return;
     const user = data.discord_user;
 
-    // Custom banner & pfp are preserved (not overwritten by Discord)
+    // Profile picture — pulled live from Discord (animated -> .gif)
+    if (user && profilePicture) {
+      if (user.avatar) {
+        const ext = user.avatar.startsWith('a_') ? 'gif' : 'png';
+        profilePicture.src = `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.${ext}?size=256`;
+      } else if (user.id) {
+        profilePicture.src = `https://cdn.discordapp.com/embed/avatars/0.png`;
+      }
+      profilePicture.alt = user.global_name || user.display_name || user.username || 'Profile';
+    }
 
     // Avatar Decoration
     if (user && user.avatar_decoration_data && avatarDecoration) {
@@ -522,18 +581,24 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // Status
+    // Status dot + live custom status / activity
     const statusIconImg = document.getElementById('status-icon-img');
     const st = data.discord_status || 'offline';
+    const statusLabels = { online: 'Online', idle: 'Idle', dnd: 'Do Not Disturb', offline: 'Offline' };
     if (statusDot) {
       statusDot.className = 'status-dot ' + st;
+      statusDot.title = statusLabels[st] || st;
     }
     if (statusIconImg) {
-      if (st === 'dnd') statusIconImg.src = 'discord/dnd.png';
-      else if (st === 'idle') statusIconImg.src = 'discord/idle.png';
-      else if (st === 'offline') statusIconImg.src = 'discord/Offline.png';
-      else if (st === 'online') statusIconImg.src = 'discord/dnd.png';
+      const statusIcons = { dnd: 'discord/dnd.png', idle: 'discord/idle.png', offline: 'discord/Offline.png' };
+      if (statusIcons[st]) {
+        statusIconImg.src = statusIcons[st];
+        statusIconImg.style.display = 'block';
+      } else {
+        statusIconImg.style.display = 'none';
+      }
     }
+    renderPresence(data);
 
     // Spotify
     if (data.listening_to_spotify && data.spotify && spotifyPlayer) {
@@ -616,7 +681,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const particleCount = isMobile ? 26 : Math.min(Math.max(Math.floor((w * h) / 16000), 35), 65);
     const particles = [];
 
-    const emberColors = ['#ff6a00', '#ff9900', '#a855f7', '#ff3300', '#d946ef'];
+    const emberColors = ['#ff9ecb', '#ff6fae', '#ffd1e8', '#ff4f9a', '#ffc2dd'];
     for (let i = 0; i < particleCount; i++) {
       particles.push({
         x: Math.random() * w,
