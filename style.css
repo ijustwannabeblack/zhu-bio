@@ -267,7 +267,6 @@ body {
     gap: 8px;
     flex-grow: 1;
     padding-top: 60px;
-    padding-left: 100px;
 }
 
 .name-and-badges {
@@ -358,67 +357,6 @@ body {
     font-size: 16px;
     line-height: 1.5;
     margin-bottom: 10px;
-}
-
-.presence-status {
-    position: absolute;
-    left: 150px;
-    top: 47px;
-    z-index: 15;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    max-width: 100%;
-    padding: 8px 16px;
-    border-radius: 999px;
-    background: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.95);
-    box-shadow: 0 10px 24px rgba(120, 20, 60, 0.18), inset 0 -2px 0 rgba(255, 180, 210, 0.35);
-    color: #5a3042;
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1.2;
-    margin: 0;
-}
-
-.presence-status::before {
-    content: '';
-    position: absolute;
-    top: -7px;
-    left: 14px;
-    width: 15px;
-    height: 15px;
-    border-radius: 50%;
-    background: #ffffff;
-    box-shadow: 0 2px 6px rgba(120, 20, 60, 0.10);
-}
-
-.presence-status::after {
-    content: '';
-    position: absolute;
-    top: -1px;
-    left: 5px;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #ffffff;
-}
-
-.presence-status.is-activity {
-    color: #33465e;
-}
-
-.presence-emoji {
-    width: 18px;
-    height: 18px;
-    object-fit: contain;
-    flex-shrink: 0;
-}
-
-.presence-text {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
 }
 
 .name-tag-wrapper {
@@ -1017,16 +955,8 @@ body {
 
     .profile-info {
         padding-top: 42px !important;
-        padding-left: 78px !important;
         gap: 6px !important;
         min-width: 0 !important;
-    }
-
-    #presence-status {
-        left: 92px !important;
-        top: 26px !important;
-        padding: 6px 12px !important;
-        font-size: 12px !important;
     }
 
     .name-and-badges {
