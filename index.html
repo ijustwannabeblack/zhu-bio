@@ -6,10 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>zhu</title>
     <meta property="og:title" content="zhu">
-    <meta property="og:description" content="a no one.">
+    <meta property="og:description" content="&gt;_&lt; i love my girl">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="zhu">
-    <meta name="twitter:description" content="a no one.">
+    <meta name="twitter:description" content="&gt;_&lt; i love my girl">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -130,6 +130,23 @@
     </div>
 
 
+
+    <!-- Background Music -->
+    <div id="music-player" class="music-player hidden">
+        <button id="music-toggle" class="music-btn" aria-label="Play or pause music" type="button">
+            <svg id="music-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="music-pause-icon" class="hidden" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+        </button>
+        <div class="music-info">
+            <span class="music-label">NOW PLAYING</span>
+            <span id="music-title" class="music-title">bladee - Be Nice To Me</span>
+            <div class="music-progress"><div id="music-progress-fill" class="music-progress-fill"></div></div>
+        </div>
+        <button id="music-next" class="music-btn" aria-label="Next track" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l8 7-8 7zM16 5h2v14h-2z"/></svg>
+        </button>
+    </div>
+    <audio id="bg-music" preload="auto"></audio>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="script.js"></script>

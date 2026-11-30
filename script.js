@@ -349,6 +349,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (profileName) profileName.textContent = userNameStr;
     recordHumanView();
+    startMusic();
   }
 
   if (startScreen) {
@@ -386,7 +387,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Bio Description
   if (profileBio) {
-    profileBio.textContent = "a no one.";
+    const bioEmoji = 'https://cdn.discordapp.com/emojis/1536873636684628098.gif?size=44&quality=lossless';
+    profileBio.innerHTML = `<img class="bio-emoji" src="${bioEmoji}" alt="💗" loading="lazy"> <span>&gt;_&lt; i love my girl</span>`;
     profileBio.style.display = "block";
   }
 
@@ -716,6 +718,87 @@ document.addEventListener('DOMContentLoaded', () => {
       requestAnimationFrame(loop);
     }
     loop();
+  }
+
+  // Background music playlist
+  const MUSIC_TRACKS = [
+    { title: 'bladee - Be Nice To Me', src: 'assets/bladee - Be Nice To Me.mp3' },
+    { title: 'First Day Out', src: 'assets/First Day Out.mp3' }
+  ];
+  const bgMusic = document.getElementById('bg-music');
+  const musicPlayer = document.getElementById('music-player');
+  const musicToggle = document.getElementById('music-toggle');
+  const musicNext = document.getElementById('music-next');
+  const musicTitle = document.getElementById('music-title');
+  const musicProgressFill = document.getElementById('music-progress-fill');
+  const musicPlayIcon = document.getElementById('music-play-icon');
+  const musicPauseIcon = document.getElementById('music-pause-icon');
+  let musicTrackIndex = 0;
+  let musicStarted = false;
+
+  function updateMusicUI() {
+    if (!bgMusic) return;
+    const playing = musicStarted && !bgMusic.paused;
+    if (musicPlayIcon) musicPlayIcon.classList.toggle('hidden', playing);
+    if (musicPauseIcon) musicPauseIcon.classList.toggle('hidden', !playing);
+  }
+
+  function loadMusicTrack(index, play) {
+    if (!bgMusic) return;
+    musicTrackIndex = (index + MUSIC_TRACKS.length) % MUSIC_TRACKS.length;
+    const track = MUSIC_TRACKS[musicTrackIndex];
+    bgMusic.src = encodeURI(track.src);
+    if (musicTitle) musicTitle.textContent = track.title;
+    if (musicProgressFill) musicProgressFill.style.width = '0%';
+    if (play) bgMusic.play().catch(() => {});
+    updateMusicUI();
+  }
+
+  function startMusic() {
+    if (!bgMusic) return;
+    if (musicPlayer) musicPlayer.classList.remove('hidden');
+    if (!musicStarted) {
+      musicStarted = true;
+      bgMusic.volume = 0.55;
+      loadMusicTrack(0, true);
+    } else if (bgMusic.paused) {
+      bgMusic.play().catch(() => {});
+    }
+  }
+
+  function nextMusicTrack() {
+    loadMusicTrack(musicTrackIndex + 1, true);
+  }
+
+  if (bgMusic) {
+    bgMusic.addEventListener('play', updateMusicUI);
+    bgMusic.addEventListener('pause', updateMusicUI);
+    bgMusic.addEventListener('ended', nextMusicTrack);
+    bgMusic.addEventListener('timeupdate', () => {
+      if (!musicProgressFill || !bgMusic.duration) return;
+      const pct = Math.min((bgMusic.currentTime / bgMusic.duration) * 100, 100);
+      musicProgressFill.style.width = pct + '%';
+    });
+  }
+
+  if (musicToggle) {
+    musicToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!musicStarted) {
+        startMusic();
+      } else if (bgMusic.paused) {
+        bgMusic.play().catch(() => {});
+      } else {
+        bgMusic.pause();
+      }
+    });
+  }
+
+  if (musicNext) {
+    musicNext.addEventListener('click', (e) => {
+      e.stopPropagation();
+      nextMusicTrack();
+    });
   }
 
   // Start everything
