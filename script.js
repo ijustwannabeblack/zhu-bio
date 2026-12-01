@@ -4,7 +4,6 @@ const LANYARD_REST_URL = `https://api.lanyard.rest/v1/users/${LANYARD_USER_ID}`;
 
 let lanyardSocket = null;
 let heartbeatTimer = null;
-let spotifyInterval = null;
 let userBadges = [
   "Nitro Gold.png"
 ];
@@ -33,7 +32,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const startScreen = document.getElementById('start-screen');
   const startText = document.getElementById('start-text');
   const profileName = document.getElementById('profile-name');
-  const profileBio = document.getElementById('profile-bio');
   const profilePicture = document.getElementById('profile-picture');
   const avatarDecoration = document.getElementById('avatar-decoration');
   const statusDot = document.getElementById('status-dot');
@@ -58,14 +56,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const resultsHint = document.getElementById('results-hint');
   const profileContainer = document.querySelector('.profile-container');
   const badgeGroup = document.getElementById('badge-group');
-  const spotifyPlayer = document.getElementById('spotify-player');
-  const spotifyArt = document.getElementById('spotify-art');
-  const spotifyArtLink = document.getElementById('spotify-art-link');
-  const spotifySong = document.getElementById('spotify-song');
-  const spotifyArtist = document.getElementById('spotify-artist');
-  const spotifyBarFill = document.getElementById('spotify-bar-fill');
-  const spotifyTimeCur = document.getElementById('spotify-time-cur');
-  const spotifyTimeDur = document.getElementById('spotify-time-dur');
 
   // Custom Cursor handled natively via CSS url('assets/cursor.png') 0 0, auto
 
@@ -385,13 +375,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   typeWriterTitle();
 
-  // Bio Description
-  if (profileBio) {
-    const bioEmoji = 'https://cdn.discordapp.com/emojis/1536873636684628098.gif?size=44&quality=lossless';
-    profileBio.innerHTML = `<img class="bio-emoji" src="${bioEmoji}" alt="💗" loading="lazy"> <span>&gt;_&lt; i love my girl</span>`;
-    profileBio.style.display = "block";
-  }
-
   // (Tilt and controls removed)
 
   // Fast orbit on avatar click
@@ -549,52 +532,6 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         statusIconImg.style.display = 'none';
       }
-    }
-    // Spotify
-    if (data.listening_to_spotify && data.spotify && spotifyPlayer) {
-      spotifyPlayer.classList.remove('hidden');
-      const trackUrl = data.spotify.track_id ? `https://open.spotify.com/track/${data.spotify.track_id}` : '#';
-      if (spotifyArt) spotifyArt.src = data.spotify.album_art_url || '';
-      if (spotifyArtLink) spotifyArtLink.href = trackUrl;
-      if (spotifySong) {
-        spotifySong.textContent = data.spotify.song || 'Unknown Track';
-        spotifySong.title = data.spotify.song || 'Unknown Track';
-        spotifySong.href = trackUrl;
-      }
-      if (spotifyArtist) {
-        const artistAlbum = `${data.spotify.artist || ''} • ${data.spotify.album || ''}`;
-        spotifyArtist.textContent = artistAlbum;
-        spotifyArtist.title = artistAlbum;
-      }
-
-      // Progress bar & Time counters
-      clearInterval(spotifyInterval);
-      const start = data.spotify.timestamps.start;
-      const end = data.spotify.timestamps.end;
-      const total = end - start;
-
-      const formatMmSs = (ms) => {
-        const s = Math.floor(ms / 1000);
-        const m = Math.floor(s / 60);
-        const sec = s % 60;
-        return `${m}:${sec < 10 ? '0' : ''}${sec}`;
-      };
-
-      if (spotifyTimeDur) spotifyTimeDur.textContent = formatMmSs(total);
-
-      const updateTicker = () => {
-        const now = Date.now();
-        const elapsed = Math.max(0, Math.min(now - start, total));
-        const pct = Math.min((elapsed / total) * 100, 100);
-        if (spotifyBarFill) spotifyBarFill.style.width = pct + '%';
-        if (spotifyTimeCur) spotifyTimeCur.textContent = formatMmSs(elapsed);
-      };
-
-      updateTicker();
-      spotifyInterval = setInterval(updateTicker, 500);
-    } else if (spotifyPlayer) {
-      spotifyPlayer.classList.add('hidden');
-      clearInterval(spotifyInterval);
     }
   }
 

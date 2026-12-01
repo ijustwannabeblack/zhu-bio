@@ -14,7 +14,6 @@
 :root {
     --primary-color: #ff86bf;
     --secondary-color: #ffc2dd;
-    --spotify-color: #1DB954;
     --halloween-orange: #ff86bf;
     --halloween-purple: #ff5fa2;
     --halloween-dark: #2a0f1e;
@@ -25,7 +24,7 @@
     pointer-events: none !important;
 }
 
-a, button, input, select, textarea, [role="button"], .badge, .social-link, .volume-btn, .spotify-dock-title {
+a, button, input, select, textarea, [role="button"], .badge, .social-link, .volume-btn {
     cursor: url('assets/cursor.png') 0 0, pointer !important;
 }
 
@@ -360,15 +359,6 @@ body {
     margin-bottom: 10px;
 }
 
-.bio-emoji {
-    width: 20px;
-    height: 20px;
-    object-fit: contain;
-    vertical-align: -4px;
-    margin-right: 2px;
-    filter: drop-shadow(0 2px 6px rgba(255, 110, 170, 0.45));
-}
-
 .name-tag-wrapper {
     display: inline-flex;
     align-items: center;
@@ -452,190 +442,6 @@ body {
 .chip-dot.html { background: #f97316; box-shadow: 0 0 6px #f97316; }
 .chip-dot.discord { background: #5865f2; box-shadow: 0 0 6px #5865f2; }
 
-
-/* Upgraded Spotify Widget */
-.spotify-dock {
-    position: fixed !important;
-    bottom: 24px !important;
-    left: 24px !important;
-    z-index: 99999 !important;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    background: rgba(14, 14, 16, 0.88);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 12px 14px;
-    border-radius: 14px;
-    backdrop-filter: blur(16px) saturate(180%);
-    -webkit-backdrop-filter: blur(16px) saturate(180%);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(29, 185, 84, 0.08);
-    max-width: 320px;
-    width: auto;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.spotify-dock * {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-}
-
-.spotify-dock:hover {
-    border-color: rgba(29, 185, 84, 0.35);
-    transform: translateY(-2px);
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.8), 0 0 24px rgba(29, 185, 84, 0.18);
-}
-
-.spotify-dock-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    padding-bottom: 2px;
-}
-
-.spotify-dock-status {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.spotify-dock-logo {
-    width: 14px;
-    height: 14px;
-    fill: #1db954;
-    flex-shrink: 0;
-    display: block;
-    filter: drop-shadow(0 0 4px rgba(29, 185, 84, 0.5));
-}
-
-.spotify-dock-tag {
-    font-size: 9.5px;
-    font-weight: 700;
-    letter-spacing: 0.8px;
-    color: #1db954;
-    text-transform: uppercase;
-    user-select: none;
-}
-
-.spotify-equalizer {
-    display: flex;
-    align-items: flex-end;
-    gap: 2.5px;
-    height: 12px;
-}
-
-.spotify-equalizer .eq-bar {
-    width: 2.5px;
-    background: #1db954;
-    border-radius: 2px;
-    box-shadow: 0 0 4px rgba(29, 185, 84, 0.4);
-    animation: eq-bounce 1.1s ease-in-out infinite alternate;
-}
-
-.spotify-equalizer .eq-1 { height: 45%; animation-delay: 0s; }
-.spotify-equalizer .eq-2 { height: 95%; animation-delay: 0.25s; }
-.spotify-equalizer .eq-3 { height: 60%; animation-delay: 0.5s; }
-
-@keyframes eq-bounce {
-    0% { height: 25%; }
-    100% { height: 100%; }
-}
-
-.spotify-dock-body {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: 100%;
-}
-
-.spotify-dock-art {
-    width: 48px;
-    height: 48px;
-    border-radius: 8px;
-    overflow: hidden;
-    flex-shrink: 0;
-    background: #000;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-    display: block;
-    transition: transform 0.2s ease;
-}
-
-.spotify-dock-art:hover {
-    transform: scale(1.04);
-}
-
-.spotify-dock-art img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.spotify-dock-info {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    flex: 1;
-    min-width: 0;
-}
-
-.spotify-dock-title {
-    font-size: 13.5px;
-    font-weight: 600;
-    color: #ffffff;
-    text-decoration: none;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    line-height: 1.3;
-    display: block;
-    transition: color 0.15s ease;
-}
-
-.spotify-dock-title:hover {
-    color: #1db954;
-    text-decoration: underline;
-}
-
-.spotify-dock-artist {
-    font-size: 11px;
-    color: #b3b3b3;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    line-height: 1.2;
-}
-
-.spotify-dock-bar-wrap {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 4px;
-}
-
-.spotify-dock-bar {
-    flex: 1;
-    height: 3.5px;
-    background: rgba(255, 255, 255, 0.12);
-    border-radius: 2px;
-    overflow: hidden;
-}
-
-.spotify-dock-bar-fill {
-    height: 100%;
-    background: linear-gradient(90deg, #1db954, #1ed760);
-    box-shadow: 0 0 6px rgba(29, 185, 84, 0.5);
-    width: 0%;
-    border-radius: 2px;
-    transition: width 0.3s linear;
-}
-
-.spotify-dock-time {
-    font-size: 10px;
-    color: #888888;
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-}
 
 .bio-separator {
     position: relative;
@@ -1026,34 +832,6 @@ body {
         height: 13px !important;
     }
 
-    /* Spotify Dock on Mobile */
-    .spotify-dock {
-        bottom: max(14px, env(safe-area-inset-bottom)) !important;
-        left: 50% !important;
-        transform: translateX(-50%) !important;
-        width: min(92vw, 360px) !important;
-        padding: 10px 12px !important;
-        gap: 8px !important;
-        border-radius: 12px !important;
-    }
-
-    .spotify-dock:hover {
-        transform: translateX(-50%) translateY(-2px) !important;
-    }
-
-    .spotify-dock-art {
-        width: 44px !important;
-        height: 44px !important;
-        border-radius: 6px !important;
-    }
-
-    .spotify-dock-title {
-        font-size: 12.5px !important;
-    }
-
-    .spotify-dock-artist {
-        font-size: 10.5px !important;
-    }
 }
 
 /* Top-Left Volume Widget */
@@ -1734,7 +1512,7 @@ body {
 /* Glass music player */
 .music-player {
     position: fixed;
-    left: 24px;
+    right: 24px;
     bottom: 24px;
     z-index: 99999;
     display: flex;
@@ -1824,11 +1602,11 @@ body {
 
 @media (max-width: 768px) {
     .music-player {
-        left: 12px;
         right: 12px;
+        left: auto;
         bottom: 12px;
         width: auto;
-        max-width: none;
+        max-width: min(70vw, 272px);
         padding: 8px 10px;
         border-radius: 16px;
     }
